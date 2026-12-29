@@ -15,6 +15,8 @@
 #include "client/gui/components/Button.h"
 #include "client/gui/screens/OptionsScreen.h"
 
+#include <algorithm>
+
 PauseScreen::PauseScreen(bool wasBackPaused)
 	:	saveStep(0),
 	visibleTime(0),

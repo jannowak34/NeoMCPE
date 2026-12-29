@@ -375,6 +375,10 @@ void StartMenuScreen::init()
 		bOptions = new Button( 4, 0, 0, 160, 24, "Options");
 		bQuit = new Button( 5, 0, 0, 160, 24, "Ouit Game");
 	}
+	// Classic Alpha-era desktop menu: three identical vanilla buttons.
+	bHost = new Button(2, 0, 0, 200, 20, "Singleplayer");
+	bOptions = new Button(4, 0, 0, 200, 20, "Options...");
+	bQuit = new Button(5, 0, 0, 200, 20, "Quit Game");
 	// bJoin->active =
 	bHost->active = bOptions->active = true;
 
@@ -438,30 +442,11 @@ void StartMenuScreen::init()
 }
 
 void StartMenuScreen::setupPositions() {
-	if (minecraft->options.getIntValue(OPTIONS_MENU_STYLE) == 2){
-		int yBase = (height / 2) - 20;
-
-		bHost->y =	 yBase;
-		// bJoin->y =	 bHost->y + 24;
-		bOptions->y = bHost->y + 24;
-		bQuit->y = bOptions->y + 24;
-	} else {
-		int yBase = height / 2;
-		bHost->y =	 yBase;
-		// bJoin->y =	 bHost->y + 24 + 4;
-		bOptions->y = bHost->y + 24 + 4;
-		bQuit->y = bOptions->y + 24 + 4;
-	}
-
-	// Center buttons
-	bHost->x = (width - bHost->width) / 2;
-	// bJoin->x = (width - bJoin->width) / 2;
-	bOptions->x = (width - bOptions->width) / 2;
-	bQuit->x = (width - bQuit->width) / 2;
-
-    //// position quit icon at top-right (use image-defined size)
-    //bQuit.x = width - bQuit.width;
-    //bQuit.y = 0;
+	// Keep the original 20px-high Alpha button rhythm and center the stack.
+	int yBase = (height / 2) - 20;
+	bHost->y = yBase;
+	bOptions->y = bHost->y + 24;
+	bQuit->y = bOptions->y + 24;
 }
 
 void StartMenuScreen::tick() {

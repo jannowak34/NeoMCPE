@@ -80,7 +80,6 @@ void PlayerRenderer::updateSkinModel(Mob* mob) {
 		((Player*)mob)->name.c_str(), mob->getTexture().c_str(), 
 		humanoidModel->texWidth, humanoidModel->texHeight,
 		(desired == playerModel64 ? "64" : "32")); */
-	HumanoidMobRenderer::render(mob_, x, y, z, rot, a);
 }
 
 int PlayerRenderer::prepareArmor(Mob* mob, int layer, float a) {
@@ -121,3 +120,4 @@ void PlayerRenderer::onGraphicsReset() {
 
 	super::onGraphicsReset();
 }
+

@@ -335,14 +335,16 @@ void SelectWorldScreen::setupPositions() {
 	bBack.y   = yBase;
 	bDelete.y = yBase;
 
-	bBack.width = bDelete.width = bCreate.width = 84;
-	//bDelete.h = bCreate.h = bBack.h = 24;
-	//#endif
+	bBack.width = bDelete.width = bCreate.width = 100;
+	bBack.height = bDelete.height = bCreate.height = 20;
 
-	// Center buttons
-	bDelete.x   = width / 2 - 4 - bDelete.width - bDelete.width / 2;
-	bCreate.x   = width / 2					- bCreate.width / 2;
-	bBack.x     = width / 2 + 4 + bCreate.width - bBack.width / 2;
+	// Keep the three actions evenly spaced and centered at the bottom.
+	const int gap = 4;
+	const int totalWidth = bDelete.width + bCreate.width + bBack.width + gap * 2;
+	const int left = (width - totalWidth) / 2;
+	bDelete.x = left;
+	bCreate.x = left + bDelete.width + gap;
+	bBack.x = left + bDelete.width + gap + bCreate.width + gap;
 }
 
 void SelectWorldScreen::render( int xm, int ym, float a )

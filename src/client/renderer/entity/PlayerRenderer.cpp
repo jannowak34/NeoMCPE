@@ -35,6 +35,11 @@ PlayerRenderer::~PlayerRenderer() {
 	delete armorParts2;
 }
 
+void PlayerRenderer::render(Entity* mob, float x, float y, float z, float rot, float a) {
+	updateSkinModel((Mob*) mob);
+	super::render(mob, x, y, z, rot, a);
+}
+
 void PlayerRenderer::setupPosition( Entity* mob, float x, float y, float z ) {
 	Player* player = (Player*) mob;
 	if(player->isAlive() && player->isSleeping()) {

@@ -137,23 +137,34 @@ void PauseScreen::init() {
 void PauseScreen::setupPositions() {
 	saveStep = 0;
 
-	if (minecraft->options.getIntValue(OPTIONS_MENU_STYLE) == 2){
-		int yBase = 50;
+	if (minecraft->options.getIntValue(OPTIONS_MENU_STYLE) == 2) {
+		// Classic desktop layout: a compact, centered vertical button column.
+		const int buttonWidth = 200;
+		const int buttonHeight = 20;
+		const int spacing = 4;
+		int y = 52;
 
-		bContinue->width = bOptions->width = bQuit->width = /*bThirdPerson->w =*/ 200;
-		bQuitAndSaveLocally->width = bServerVisibility->width = 200;
+		bContinue->width = bOptions->width = bQuit->width = buttonWidth;
+		bQuitAndSaveLocally->width = bServerVisibility->width = buttonWidth;
+		bContinue->height = bOptions->height = bQuit->height = buttonHeight;
+		bQuitAndSaveLocally->height = bServerVisibility->height = buttonHeight;
 
-		bContinue->x = (width - bContinue->width) / 2;
-		bContinue->y = yBase + 24 * 1;
+		bContinue->x = bOptions->x = bQuit->x =
+			bQuitAndSaveLocally->x = bServerVisibility->x = (width - buttonWidth) / 2;
 
-		bQuitAndSaveLocally->x = bServerVisibility->x = (width - bQuitAndSaveLocally->width) / 2;
-		bQuitAndSaveLocally->y = bServerVisibility->y = yBase + 24 * 2;
+		bContinue->y = y;
+		y += buttonHeight + spacing;
 
-		bOptions->x = (width - bOptions->width) / 2;
-		bOptions->y = yBase + 24 * 3 + 24;
+		// Only one optional network action is present at a time.
+		bQuitAndSaveLocally->y = bServerVisibility->y = y;
+		if (std::find(buttons.begin(), buttons.end(), bQuitAndSaveLocally) != buttons.end() ||
+			std::find(buttons.begin(), buttons.end(), bServerVisibility) != buttons.end()) {
+			y += buttonHeight + spacing;
+		}
 
-		bQuit->x = (width - bQuit->width) / 2;
-		bQuit->y = yBase + 24 * 4 + 24;
+		bOptions->y = y;
+		y += buttonHeight + spacing;
+		bQuit->y = y;
 	} else {
 		bContinue->width = bOptions->width = bQuit->width = (width / 20) * 8;
 		bQuitAndSaveLocally->width = bServerVisibility->width = (width / 20) * 8;
@@ -174,13 +185,6 @@ void PauseScreen::setupPositions() {
 		bQuitAndSaveLocally->x = bServerVisibility->x = width / 20;
 		bQuitAndSaveLocally->y = bServerVisibility->y = 144;
 
-		// bSound.y = bThirdPerson.y = 8;
-		// bSound.x = 4;
-		// bThirdPerson.x = bSound.x + 4 + bSound.width;
-		// bHideGui.x = bThirdPerson.x + 4 + bThirdPerson.width;
-		//bThirdPerson->x = (width - bThirdPerson->w) / 2;
-		//bThirdPerson->y = yBase + 32 * 4;
-
 		playerListWidth = (width / 20) * 8;
 		playerListHeight = (height / 10) * 8;
 		playerListX = width - playerListWidth - width / 20;
@@ -193,16 +197,6 @@ void PauseScreen::setupPositions() {
 			playerListContainer->y = playerListY;
 		}
 	}
-
-
-
-	// bSound.y = bThirdPerson.y = 8;
-	// bSound.x = 4;
-	// bThirdPerson.x = bSound.x + 4 + bSound.width;
-	// bHideGui.x = bThirdPerson.x + 4 + bThirdPerson.width;
-
-	//bThirdPerson->x = (width - bThirdPerson->w) / 2;
-	//bThirdPerson->y = yBase + 32 * 4;
 }
 
 void PauseScreen::tick() {
